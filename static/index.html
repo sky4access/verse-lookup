@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verse lookup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Verse lookup</h1>
+    <p class="lede">Enter one reference, or several separated by commas or new lines. Korean references use 개역개정. English references use ESV.</p>
+    <label for="refs">References</label>
+    <textarea id="refs" rows="6" placeholder="요 1:1&#10;John 1:1-12"></textarea>
+    <div class="actions">
+      <button id="lookup" type="button">Look up</button>
+      <button id="markdown" type="button" disabled>Download Markdown</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <p id="translation" class="translation" hidden></p>
+    <ol id="results"></ol>
+    <footer>
+      <p>성경전서 개역개정판의 저작권은 대한성서공회에 있습니다.</p>
+      <p>Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

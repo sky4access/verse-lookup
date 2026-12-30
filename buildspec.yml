@@ -1,0 +1,13 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com"
+  build:
+    commands:
+      - docker build -t verse-lookup:latest .
+      - docker tag verse-lookup:latest "$IMAGE_URI"
+  post_build:
+    commands:
+      - docker push "$IMAGE_URI"

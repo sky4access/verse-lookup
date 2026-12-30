@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1915;
+  --muted: #5e584e;
+  --line: #ddd6c8;
+  --paper: #f7f4ee;
+  --card: #fffdf8;
+  --accent: #2f4a3c;
+  --error: #8a2f2f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.lede, .status, .translation, footer, label {
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin: 1.25rem 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.status { min-height: 1.4em; }
+
+.translation { margin-bottom: 0.4rem; }
+
+#results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#results li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin: 0.7rem 0;
+}
+
+#results li.error { color: var(--error); }
+
+#results .meta {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+}
+
+footer p { margin: 0.4rem 0; }
