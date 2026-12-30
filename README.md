@@ -30,3 +30,23 @@ python3 -m unittest tests/test_lookup.py
 ```
 
 The lookup tests need the two SQLite files at the paths above, or at the default local paths used by the app.
+
+## Deploy to AWS
+
+The live app runs on Amazon ECS Express Gateway in `us-east-1`. The container image is built by CodeBuild. The two SQLite files stay in a private S3 bucket and are downloaded when the container starts.
+
+This Mac already has the AWS CLI signed in. From the project folder:
+
+```bash
+./scripts/deploy.sh
+```
+
+That script runs the tests, uploads a source zip, waits for CodeBuild, rolls the ECS service onto the new image, and checks `/health` on the public URL.
+
+Upload replacement Bible files in the same run:
+
+```bash
+./scripts/deploy.sh --upload-bible
+```
+
+The current public URL is printed at the end of a successful deploy.
