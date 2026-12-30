@@ -9,7 +9,31 @@
 <body>
   <main>
     <h1>Verse lookup</h1>
-    <p class="lede">Enter one reference, or several separated by commas or new lines. Korean references use 개역개정. English references use ESV.</p>
+    <p class="lede">Pick references from the dropdowns, or type them. Korean references use 개역개정. English references use ESV. Add several, then look them up together.</p>
+    <fieldset class="picker">
+      <legend>Add a reference</legend>
+      <div class="picker-grid">
+        <label>Language
+          <select id="pick-language">
+            <option value="en">English (ESV)</option>
+            <option value="ko">한국어 (개역개정)</option>
+          </select>
+        </label>
+        <label>Book
+          <select id="pick-book"></select>
+        </label>
+        <label>Chapter
+          <select id="pick-chapter"></select>
+        </label>
+        <label>From verse
+          <select id="pick-start"></select>
+        </label>
+        <label>To verse
+          <select id="pick-end"></select>
+        </label>
+      </div>
+      <button id="add-ref" type="button">Add to list</button>
+    </fieldset>
     <label for="refs">References</label>
     <textarea id="refs" rows="6" placeholder="요 1:1&#10;John 1:1-12"></textarea>
     <div class="actions">

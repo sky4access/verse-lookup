@@ -21,7 +21,7 @@ python3 server.py
 
 Open http://127.0.0.1:8765
 
-The server listens on localhost only. After a lookup, Download Markdown saves `verses.md`.
+The server listens on localhost only. Use the dropdowns to add one reference at a time to the text box, or type references yourself. After a lookup, Download Markdown saves `verses.md`.
 
 ## Tests
 

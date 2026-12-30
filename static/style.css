@@ -40,6 +40,31 @@ label {
   font-size: 0.95rem;
 }
 
+.picker {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.picker legend {
+  padding: 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.7rem;
+}
+
+.picker label {
+  margin: 0;
+}
+
+.picker select,
 textarea {
   width: 100%;
   padding: 0.8rem 0.9rem;
@@ -48,6 +73,17 @@ textarea {
   background: var(--card);
   color: var(--ink);
   font: inherit;
+}
+
+.picker select {
+  margin-top: 0.3rem;
+}
+
+.picker button {
+  margin-top: 0.9rem;
+}
+
+textarea {
   resize: vertical;
 }
 

@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from bootstrap import download_bible_files
-from lookup import BibleStore, lookup_text
+from lookup import BibleStore, catalog, lookup_text
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -31,6 +31,10 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/health":
             self._json(200, {"ok": True})
+            return
+        if parsed.path == "/api/structure":
+            assert STORE is not None
+            self._json(200, catalog(STORE))
             return
         if parsed.path in ("/", "/index.html"):
             self._send_file(STATIC / "index.html", "text/html; charset=utf-8")
