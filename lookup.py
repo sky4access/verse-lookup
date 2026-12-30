@@ -7,7 +7,7 @@ import sqlite3
 import threading
 from pathlib import Path
 
-from books import BY_NUMBER
+from books import BOOKS, BY_NUMBER
 from markup import clean_esv
 from parser import ParseError, ParsedRef, parse_list
 
@@ -65,6 +65,29 @@ class BibleStore:
             ).fetchone()
         return row is not None
 
+    def chapter_verse_counts(self, language: str) -> dict[int, list[int]]:
+        with self._lock:
+            rows = self.connection_for(language).execute(
+                """
+                SELECT book, chapter, MAX(verse)
+                FROM bible
+                GROUP BY book, chapter
+                ORDER BY book, chapter
+                """
+            ).fetchall()
+        counts: dict[int, list[int]] = {}
+        for row in rows:
+            book = int(row[0])
+            chapter = int(row[1])
+            last_verse = int(row[2])
+            chapters = counts.setdefault(book, [])
+            if chapter != len(chapters) + 1:
+                raise RuntimeError(
+                    f"{language} book {book} is missing chapter {len(chapters) + 1}."
+                )
+            chapters.append(last_verse)
+        return counts
+
     def fetch_verses(
         self, language: str, book: int, chapter: int, start: int, end: int
     ) -> list[sqlite3.Row]:
@@ -93,6 +116,28 @@ def format_result(parsed: ParsedRef, verses: list[tuple[int, str]]) -> str:
         return f"{text} ({citation(parsed)})"
     parts = [f"({number}) {text}" for number, text in verses]
     return f"{' '.join(parts)} ({citation(parsed)})"
+
+
+def catalog(store: BibleStore) -> dict:
+    """Book names plus chapter verse counts for the dropdown picker."""
+    payload = {}
+    for language, name_index in (("ko", 1), ("en", 2)):
+        counts = store.chapter_verse_counts(language)
+        books = []
+        for entry in BOOKS:
+            number = entry[0]
+            chapters = counts.get(number)
+            if not chapters:
+                raise RuntimeError(f"{language} is missing book {number}.")
+            books.append(
+                {
+                    "number": number,
+                    "name": entry[name_index],
+                    "chapters": chapters,
+                }
+            )
+        payload[language] = books
+    return payload
 
 
 def lookup_text(store: BibleStore, text: str) -> dict:

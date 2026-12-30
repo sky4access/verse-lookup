@@ -1,6 +1,6 @@
 import unittest
 
-from lookup import BibleStore, lookup_text
+from lookup import BibleStore, catalog, lookup_text
 from markup import clean_esv
 from parser import ParseError, parse_reference
 
@@ -96,6 +96,17 @@ class LookupTests(unittest.TestCase):
         self.assertIn("(요한복음 1:1)", data["markdown"])
         self.assertIn("(John 1:1)", data["markdown"])
         self.assertTrue(data["markdown"].strip().endswith("개역개정, ESV"))
+
+    def test_catalog_has_chapter_verse_counts(self):
+        data = catalog(self.store)
+        john_en = data["en"][42]
+        john_ko = data["ko"][42]
+        self.assertEqual(john_en["name"], "John")
+        self.assertEqual(john_ko["name"], "요한복음")
+        self.assertEqual(len(john_en["chapters"]), 21)
+        self.assertEqual(john_en["chapters"][0], 51)
+        self.assertEqual(data["en"][46]["chapters"][12], 14)
+        self.assertEqual(data["ko"][46]["chapters"][12], 13)
 
     def test_selah_and_heading_survive(self):
         selah = lookup_text(self.store, "Psalm 3:2")["results"][0]["line"]
