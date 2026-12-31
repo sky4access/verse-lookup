@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Verse lookup as one public Lambda Function URL.
+
+Globals:
+  Function:
+    Timeout: 20
+    MemorySize: 512
+    Runtime: python3.15
+    Architectures:
+      - arm64
+
+Resources:
+  VerseLookupFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: verse-lookup
+      CodeUri: .
+      Handler: lambda_app.handler
+      Environment:
+        Variables:
+          BIBLE_BUCKET: verse-lookup-bible-557690608868
+          BIBLE_DIR: /tmp/bible
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource:
+                - arn:aws:s3:::verse-lookup-bible-557690608868/bible/KRV.SQLite3
+                - arn:aws:s3:::verse-lookup-bible-557690608868/bible/ESV.SQLite3
+      FunctionUrlConfig:
+        AuthType: NONE
+
+Outputs:
+  FunctionUrl:
+    Description: Public HTTPS URL for the Lambda verse lookup page.
+    Value: !GetAtt VerseLookupFunctionUrl.FunctionUrl

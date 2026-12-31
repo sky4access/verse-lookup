@@ -33,20 +33,36 @@ The lookup tests need the two SQLite files at the paths above, or at the default
 
 ## Deploy to AWS
 
-The live app runs on Amazon ECS Express Gateway in `us-east-1`. The container image is built by CodeBuild. The two SQLite files stay in a private S3 bucket and are downloaded when the container starts.
+The live app runs as a Lambda Function URL in `us-east-1`. The two SQLite files stay in a private S3 bucket and are downloaded when a Lambda instance starts.
 
-This Mac already has the AWS CLI signed in. From the project folder:
+This Mac already has the AWS CLI and SAM CLI signed in. From the project folder:
 
 ```bash
-./scripts/deploy.sh
+./scripts/deploy-lambda.sh
 ```
 
-That script runs the tests, uploads a source zip, waits for CodeBuild, rolls the ECS service onto the new image, and checks `/health` on the public URL.
+That script runs the tests, builds the SAM package, deploys the `verse-lookup-lambda` stack, and checks `/health` on the public URL.
 
 Upload replacement Bible files in the same run:
 
 ```bash
-./scripts/deploy.sh --upload-bible
+./scripts/deploy-lambda.sh --upload-bible
 ```
 
 The current public URL is printed at the end of a successful deploy.
+
+## Remove a deployment
+
+These commands take a public site down. They leave the private Bible files bucket in place.
+
+Remove the Lambda version:
+
+```bash
+./scripts/undeploy-lambda.sh --yes
+```
+
+Remove the ECS version:
+
+```bash
+./scripts/undeploy.sh --yes
+```
